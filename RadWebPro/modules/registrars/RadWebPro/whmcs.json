@@ -2,7 +2,7 @@
   "schema": "1.0",
   "type": "whmcs-registrars",
   "name": "radwebpro",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "license": "proprietary",
   "category": "registrar",
   "description": {
@@ -16,22 +16,22 @@
     ]
   },
   "marketplace": {
-    "url": "https:\/\/marketplace.whmcs.com\/product\/3983"
+    "url": "https://marketplace.whmcs.com/product/3983"
   },
   "logo": {
     "filename": "logo.png"
   },
   "support": {
-    "homepage": "https:\/\/radwebhosting.com\/", 
-    "learn_more": "https:\/\radwebhosting.com\/domain-reseller", 
-    "email": "support@radwebhosting.com", 
-    "support_url": "https:\/\/radwebhosting.com\/support",
-    "docs_url": "https:\/\/radwebhosting.com\/client_area\/knowledgebase\/21\/Domains-API"
+    "homepage": "https://radwebhosting.com/",
+    "learn_more": "https://radwebhosting.com/domain-reseller",
+    "email": "support@radwebhosting.com",
+    "support_url": "https://radwebhosting.com/support",
+    "docs_url": "https://radwebhosting.com/client_area/knowledgebase/21/Domains-API"
   },
   "authors": [
     {
       "name": "Rad Web Hosting",
-      "homepage": "https:\/\/radwebhosting.com\/"
+      "homepage": "https://radwebhosting.com/"
     }
   ]
 }

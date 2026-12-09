@@ -779,13 +779,7 @@ function RadWebPro_GetTldPricing($params)
 {
     try
     {
-        $call = new Calls\GetTldPricing(Configuration::create($params));
-        $result = $call->process();
-
-        if(isset($result['error']))
-        {
-            throw new \Exception($result['error']);
-        }
+        $result = \ModulesGarden\DomainsReseller\Registrar\RadWebPro\Core\PricingFeed::fetch();
 
         $results = new ResultsList();
 
@@ -808,14 +802,17 @@ function RadWebPro_GetTldPricing($params)
 
         return $results;
     }
-    catch (\Exception $e)
+    catch (\Throwable $e)
     {
-        \logModuleCall(
-            'RadWebPro',
-            'GetTldPricing',
-            [],
-            ['error' => $e->getMessage()]
-        );
+        // Log only known, credential-free DPDS diagnostics; never raw exception data.
+        $message = $e->getMessage();
+        $reason = preg_match('/\ADPDS [a-zA-Z0-9 ,._-]+\z/', $message)
+            ? $message : 'DPDS pricing validation or native import failed';
+        try {
+            \logModuleCall('RadWebPro', 'GetTldPricing', [], ['error' => $reason]);
+        } catch (\Throwable $ignored) {
+            // Diagnostic logging must not trigger a second callback failure.
+        }
         return [];
     }
 }
